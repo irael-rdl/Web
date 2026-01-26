@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Día de la Semana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #0077cc;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #005fa3;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculadora de Día de la Semana</h2>
+        <input type="number" id="dia" placeholder="Día" min="1" max="31"><br>
+        <input type="number" id="mes" placeholder="Mes" min="1" max="12"><br>
+        <input type="number" id="anio" placeholder="Año" min="1"><br>
+        <button onclick="calcularDia()">Calcular</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularDia() {
+            let dia = parseInt(document.getElementById("dia").value);
+            let mes = parseInt(document.getElementById("mes").value);
+            let anio = parseInt(document.getElementById("anio").value);
+
+            if(mes === 1 || mes === 2) {
+                mes += 12;
+                anio -= 1;
+            }
+
+            let q = dia;
+            let m = mes;
+            let K = anio % 100;
+            let J = Math.floor(anio / 100);
+
+            let h = (q + Math.floor((13 * (m + 1)) / 5) + K + Math.floor(K / 4) + Math.floor(J / 4) + 5 * J) % 7;
+
+            let diasSemana = ["Sábado", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+
+            document.getElementById("resultado").innerText = "El día de la semana es: " + diasSemana[h];
+        }
+    </script>
+</body>
+</html>
