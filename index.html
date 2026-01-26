@@ -1,71 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HondaMotors</title>
-    <link rel="stylesheet" href="./css/index.css">
+    <title>Calculadora de Día de la Semana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #0077cc;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #005fa3;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <img src="./images/logo.png" alt="Logotipo" class="logo">
-        <h1>HondaMotors</h1>
-        <nav>
-            <ul class="links">
-                <li><a class="lugar" href="#">Inicio</a></li>
-                <li><a href="./views/productos.html">Productos</a></li>
-                <li><a href="./views/presupuestos.html">Presupuestos</a></li>
-                <li><a href="./views/contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-       <section class="noticias">
-            <h2>Noticias del Mundo Honda</h2>
-            <div class="noticias-grid">
+    <div class="container">
+        <h2>Calculadora de Día de la Semana</h2>
+        <input type="number" id="dia" placeholder="Día" min="1" max="31"><br>
+        <input type="number" id="mes" placeholder="Mes" min="1" max="12"><br>
+        <input type="number" id="anio" placeholder="Año" min="1"><br>
+        <button onclick="calcularDia()">Calcular</button>
+        <div id="resultado"></div>
+    </div>
 
-                <article class="noticia">
-                    <img src="./images/CB1000R.png" alt="Honda CBR1000RR">
-                    <h3>Honda presenta la nueva CBR1000RR 2025</h3>
-                    <p>La marca japonesa lanza su superbike con más potencia y tecnología que nunca.
-                    Descubre todas las novedades del nuevo modelo.</p>
-                    <a href="https://www.honda.es/motorcycles.html" target="_blank" class="btn-leer">Leer más</a>
-                </article>
+    <script>
+        function calcularDia() {
+            let dia = parseInt(document.getElementById("dia").value);
+            let mes = parseInt(document.getElementById("mes").value);
+            let anio = parseInt(document.getElementById("anio").value);
 
-                <article class="noticia">
-                    <img src="./images/Honda_Africa_Twin_2025_edited_carandbike_3_ec6f33857c.jpg" alt="Honda Africa Twin">
-                    <h3>La Africa Twin 2025 se renueva con más confort</h3>
-                    <p>Honda mejora su icónica trail con una nueva pantalla TFT, conectividad total y una ergonomía optimizada.</p>
-                <a href="#" class="btn-leer">Leer más</a>
-                </article>
+            if(mes === 1 || mes === 2) {
+                mes += 12;
+                anio -= 1;
+            }
 
-                <article class="noticia">
-                    <img src="./images/que-es-una-honda-electrica-scaled.webp" alt="Honda eléctrica">
-                    <h3>Honda apuesta por las motos eléctricas</h3>
-                    <p>La compañía anuncia su compromiso con la movilidad sostenible con nuevos modelos eléctricos para 2026.</p>
-                    <a href="#" class="btn-leer">Leer más</a>
-                </article>
+            let q = dia;
+            let m = mes;
+            let K = anio % 100;
+            let J = Math.floor(anio / 100);
 
-            </div>
-        </section>
-    </main>
-    <footer>
-        <p>&copy;HondaMotors Todos los derechos reservados</p>
-        <div>
-            <a href="https://facebook.com/" target="_blank">
-                <img src="./images/facebook.png" alt="facebook">
-            </a>
-            <a href="https://instagram.com">
-                <img src="./images/instagram.png" alt="instagram">
-            </a>
-            <a href="https://twitter.com">
-                <img src="./images/x.png" alt="X">
-            </a>
-            <a href="https://youtube.com/">
-                <img src="./images/youtube.png" alt="youtube">
-            </a>
-        </div>
-        
-    </footer>
+            let h = (q + Math.floor((13 * (m + 1)) / 5) + K + Math.floor(K / 4) + Math.floor(J / 4) + 5 * J) % 7;
+
+            let diasSemana = ["Sábado", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+
+            document.getElementById("resultado").innerText = "El día de la semana es: " + diasSemana[h];
+        }
+    </script>
 </body>
 </html>
